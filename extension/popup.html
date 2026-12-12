@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Synomeans</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; width: 360px; font: 14px/1.45 "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, Arial, sans-serif; color: #1f2937; background: #fff; }
+  header { display: flex; align-items: center; gap: 10px; padding: 14px 16px; background: linear-gradient(135deg, #0f766e, #14b8a6); color: #fff; }
+  header img { width: 32px; height: 32px; border-radius: 8px; background: #fff2; }
+  header h1 { font-size: 16px; margin: 0; }
+  header p { margin: 0; font-size: 12px; opacity: .85; }
+  .sp { flex: 1; }
+  .sw { position: relative; width: 38px; height: 22px; flex: none; }
+  .sw input { opacity: 0; width: 0; height: 0; }
+  .sw span { position: absolute; inset: 0; border-radius: 22px; background: #cbd5e1; cursor: pointer; transition: .15s; }
+  .sw span::before { content: ''; position: absolute; width: 16px; height: 16px; left: 3px; top: 3px; border-radius: 50%; background: #fff; transition: .15s; box-shadow: 0 1px 3px #0003; }
+  .sw input:checked + span { background: #14b8a6; }
+  header .sw input:checked + span { background: #0b4f4a; }
+  .sw input:checked + span::before { transform: translateX(16px); }
+  main { padding: 12px 16px 14px; }
+  .search { display: flex; gap: 6px; }
+  .search input { flex: 1; border: 1px solid #cbd5e1; border-radius: 10px; padding: 8px 11px; font: inherit; outline: none; }
+  .search input:focus { border-color: #14b8a6; box-shadow: 0 0 0 3px #14b8a633; }
+  button.go { border: 0; border-radius: 10px; background: #0f766e; color: #fff; font: inherit; font-weight: 600; padding: 0 14px; cursor: pointer; }
+  button.go:hover { background: #115e59; }
+  #result { margin-top: 10px; }
+  .res { border: 1px solid #e5e7eb; border-radius: 12px; padding: 10px 12px; }
+  .res .w { font-size: 18px; font-weight: 700; }
+  .res .ph { color: #64748b; font-size: 12.5px; margin-left: 6px; }
+  .tag { display: inline-block; font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: #0f766e; background: #ccfbf1; border-radius: 6px; padding: 1px 6px; margin-left: 6px; vertical-align: 2px; }
+  .def { margin-top: 6px; background: #f0fdfa; border-left: 3px solid #14b8a6; border-radius: 6px; padding: 6px 9px; color: #134e4a; }
+  .chips { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; }
+  .chip { border: 1px solid #99f6e4; background: #f0fdfa; color: #115e59; border-radius: 999px; padding: 2px 9px; font: inherit; font-size: 12.5px; cursor: pointer; }
+  .chip:hover { background: #14b8a6; color: #fff; border-color: #14b8a6; }
+  h2 { font-size: 11px; text-transform: uppercase; letter-spacing: .07em; color: #94a3b8; margin: 16px 0 6px; }
+  .opt { display: flex; align-items: center; gap: 10px; padding: 7px 0; border-top: 1px solid #f1f5f9; }
+  .opt:first-of-type { border-top: 0; }
+  .opt .t { flex: 1; }
+  .opt .t small { display: block; color: #64748b; font-size: 12px; }
+  kbd { font: 11px Consolas, monospace; background: #f1f5f9; border: 1px solid #e2e8f0; border-bottom-width: 2px; border-radius: 4px; padding: 0 4px; }
+  .recent { display: flex; flex-wrap: wrap; gap: 5px; }
+  .muted { color: #94a3b8; font-size: 12.5px; }
+  @media (prefers-color-scheme: dark) {
+    body { background: #0f172a; color: #e2e8f0; }
+    .res { border-color: #334155; }
+    .def { background: #134e4a; color: #ccfbf1; }
+    .chip { background: #134e4a; color: #ccfbf1; border-color: #0f766e; }
+    .opt { border-color: #1e293b; }
+    .search input { background: #1e293b; color: #e2e8f0; border-color: #334155; }
+    kbd { background: #1e293b; border-color: #334155; }
+  }
+</style>
+</head>
+<body>
+  <header>
+    <img src="icons/icon48.png" alt="">
+    <div><h1>Synomeans</h1><p>Meanings &amp; synonyms, right where you read</p></div>
+    <span class="sp"></span>
+    <label class="sw" title="Turn on/off everywhere"><input type="checkbox" id="enabled"><span></span></label>
+  </header>
+  <main>
+    <form class="search" id="form">
+      <input id="q" placeholder="Look up a word…" autocomplete="off" spellcheck="false">
+      <button class="go" type="submit">Go</button>
+    </form>
+    <div id="result"></div>
+
+    <h2>How to use</h2>
+    <div class="opt"><div class="t">Double-click a word<small>Meaning in that sentence + synonyms</small></div><label class="sw"><input type="checkbox" id="dblclick"><span></span></label></div>
+    <div class="opt"><div class="t">Point at a word &amp; tap <kbd>Ctrl</kbd><small>Quick look-up without clicking</small></div><label class="sw"><input type="checkbox" id="hover"><span></span></label></div>
+    <div class="opt"><div class="t">Select a sentence → “Explain words”<small>Meaning of every harder word in it</small></div><label class="sw"><input type="checkbox" id="explain"><span></span></label></div>
+    <div class="opt"><div class="t">Typing assistant<small>Synonym hints in any text box; click to swap</small></div><label class="sw"><input type="checkbox" id="typing"><span></span></label></div>
+
+    <h2>Recently looked up</h2>
+    <div class="recent" id="recent"><span class="muted">Words you look up will appear here.</span></div>
+
+  </main>
+  <script src="popup.js"></script>
+</body>
+</html>

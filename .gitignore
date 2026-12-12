@@ -1,0 +1,16 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# build output (build.ps1 writes to %LOCALAPPDATA%\SynomeansBuild, but just in case)
+build/
+dist/
+*.spec
+
+# editors / OS
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini

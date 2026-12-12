@@ -1,0 +1,6 @@
+PySide6-Essentials>=6.7
+comtypes>=1.4
+pillow>=10
+numpy>=1.26
+onnxruntime>=1.18
+anthropic>=2.0          # only used if you add a Claude API key (optional AI)
